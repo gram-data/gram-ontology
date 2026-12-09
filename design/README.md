@@ -13,7 +13,7 @@ The current Explorations are [EXP-001, structural ontologies for a multi-graph s
 
 ## Tooling
 
-The four skills in `.claude/skills/` create and review these documents:
+The four skills in `.agents/skills/` (symlinked from `.claude/skills/`) create and review these documents:
 
 - `/exploration-create`, `/exploration-review`
 - `/rfc-create`, `/rfc-review`

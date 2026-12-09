@@ -17,7 +17,7 @@ cargo run -p gram-ontology -- check examples/pattern-rs-spike/movies.ontology.gr
 | `crates/gram-ontology/` | The `gram-ontology` binary |
 | `design/` | Design documents: [Explorations and RFCs](design/README.md), including [EXP-001](design/exploration/EXP-001-structural-ontologies.md) and [EXP-002](design/exploration/EXP-002-ontology-tooling-over-the-cst.md) |
 | `examples/` | Seed fixtures, see [`examples/README.md`](examples/README.md) |
-| `.claude/skills/` | `/exploration-create`, `/exploration-review`, `/rfc-create`, `/rfc-review` |
+| `.agents/skills/` | Agent skills (symlinked from `.claude/skills/`): `/exploration-create`, `/exploration-review`, `/rfc-create`, `/rfc-review`, `gram`, `gram-ontology`. See [`AGENTS.md`](AGENTS.md) |
 | `.github/workflows/` | CI, and the release workflow that builds the registry-style artifacts |
 
 ## Releases

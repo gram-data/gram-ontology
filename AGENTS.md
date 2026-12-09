@@ -1,0 +1,45 @@
+# AGENTS.md
+
+## Purpose
+
+`gram-ontology` is a planned extension to the [`gram` CLI](https://github.com/gram-data/tree-sitter-gram) for `*.ontology.gram` files: strict syntactic and semantic checks over valid gram, and export of the ontology as JSON. The design is in documents first; the code follows it.
+
+- **The shape of a valid `*.ontology.gram` file is the source of truth** (RFC-001). JSON is only a serialization of it.
+- The RFC wins wherever the code, a spec or a skill differs from it.
+- **Status:** `gram-ontology check` implements every RFC-001 §5.6 check (`crates/gram-ontology/`). Export is not built. RFC-001 is a draft.
+- Adopting [`gram-frame`](https://github.com/gram-data/gram-frame) as the semantic layer is under evaluation: see `spikes/frame/README.md`.
+
+## Reference repos (local, read-mostly)
+
+- `/Users/abk/Developer/gram-data/tree-sitter-gram`: the grammar, `docs/gram-reference.md`, and the `gram` CLI.
+- `/Users/abk/Developer/gram-data/gram-frame`: the semantic layer (frame, diagnostics, provenance, `Profile` hook in ADR-007). Its `AGENTS.md` is the model for this file.
+- `/Users/abk/Developer/relatedb/relate-gram`: a consumer that applies a strict profile over gram-frame.
+
+## Design process
+
+Skills live in `.agents/skills/` (the canonical copy for any agent) and are symlinked from `.claude/skills/` and, for `gram`, from `.github/skills/`. Edit the files under `.agents/skills/`. The `speckit-*` skills and `.specify/` are installed by Spec Kit and stay in `.claude/skills/`.
+
+- **Exploration** (`design/exploration/EXP-NNN-*.md`, `/exploration-create`, `/exploration-review`): divergent thinking, owes nothing to any existing document.
+- **RFC** (`design/rfc/RFC-NNN-*.md`, `/rfc-create`, `/rfc-review`): the problem and the design that answers it (notation, rules, checks), not source code.
+- **Feature spec** (`specs/NNN-*/`, the `speckit-*` skills): what the command does and how it is built.
+- Don't hand-edit the index tables in `design/*/README.md`; the skills maintain them.
+- Work happens on feature branches and goes through pull requests. An RFC passes `/rfc-review` before its status moves toward `review` or `accepted`.
+- Write design documents for a newcomer: name project artifacts on first use.
+
+## Build and test
+
+`cargo test --workspace` runs everything. CI also runs `cargo fmt --all -- --check` and `cargo clippy --workspace --all-targets -- -D warnings`; run both before pushing.
+
+```bash
+cargo run -p gram-ontology -- check examples/pattern-rs-spike/movies.ontology.gram
+```
+
+Validate any `.gram` file with `gram lint --strict <paths>`. Fixtures named `*.bad.ontology.gram` are invalid on purpose.
+
+## Habits that keep the checker honest
+
+- **Every check has fixtures.** A check needs a `<check>.good` and a `<check>.bad` file in `crates/gram-ontology/tests/fixtures/` (`tests/coverage.rs` enforces this). Add a case file for each variant of the rule.
+- **Read the output of what you changed.** After adding or changing a check, run `gram-ontology check` on its `.bad` fixture and read the message and `help`. Tests compare names and positions, not wording, so only this habit keeps the advice useful. A `help` should say how to fix the problem, and fit the kind of definition at fault.
+- **Severities live in one table**, `SEVERITIES` in `crates/gram-ontology/src/checks/mod.rs`. A check never picks its own.
+- **Keep the skill in step.** The `gram-ontology` skill (`.agents/skills/gram-ontology/SKILL.md`) explains each check to coding agents. When a check is added, renamed or changes meaning, update it. A test fails only if a check name is missing from it.
+- **Keep the RFC and the code in step.** A new check starts as a line in RFC-001 §5.6; the check catalogue in `specs/001-ontology-check-rfc-001/contracts/check-command.md` and the README list follow.

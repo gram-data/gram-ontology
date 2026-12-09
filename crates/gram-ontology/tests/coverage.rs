@@ -22,3 +22,27 @@ fn every_check_has_a_good_and_a_bad_fixture() {
         }
     }
 }
+
+/// The agent skill explains every check by name, so a new check cannot ship undocumented.
+#[test]
+fn the_agent_skill_mentions_every_check() {
+    let src =
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/checks/mod.rs")).unwrap();
+    let skill = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../.agents/skills/gram-ontology/SKILL.md"
+    ))
+    .unwrap();
+    let rules: Vec<&str> = src
+        .lines()
+        .filter_map(|l| l.trim().strip_prefix("(\""))
+        .filter_map(|l| l.split('"').next())
+        .collect();
+    assert!(rules.len() >= 16, "found {rules:?}");
+    for rule in rules {
+        assert!(
+            skill.contains(&format!("`{rule}`")),
+            "skill does not mention `{rule}`"
+        );
+    }
+}
