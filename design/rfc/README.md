@@ -45,4 +45,4 @@ Use `/rfc-review` before moving a draft to `review` or `accepted`.
 
 | RFC | Title | Status | ADRs |
 |---|---|---|---|
-| [RFC-001](RFC-001-ontology-profile.md) | An Ontology Profile for gram | draft | — |
+| [RFC-001](RFC-001-ontology-profile.md) | An Ontology Profile for gram | draft | [ADR-001](../adr/ADR-001-gram-frame-semantic-layer.md) |

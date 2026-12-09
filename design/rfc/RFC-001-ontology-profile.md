@@ -2,6 +2,7 @@
 id: RFC-001
 title: An Ontology Profile for gram
 status: draft
+adrs: [ADR-001]
 created: 2026-11-01
 ---
 
