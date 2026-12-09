@@ -2,11 +2,12 @@
 
 ## Purpose
 
-`gram-ontology` is a planned extension to the [`gram` CLI](https://github.com/gram-data/tree-sitter-gram) for `*.ontology.gram` files: strict syntactic and semantic checks over valid gram, and export of the ontology as JSON. The design is in documents first; the code follows it.
+`gram-ontology` is a planned extension to the [`gram` CLI](https://github.com/gram-data/tree-sitter-gram) for `*.ontology.gram` files: strict syntactic and semantic checks over valid gram. The design is in documents first; the code follows it.
 
-- **The shape of a valid `*.ontology.gram` file is the source of truth** (RFC-001). JSON is only a serialization of it.
+- **The shape of a valid `*.ontology.gram` file is the source of truth** (RFC-001). A JSON serialization, for interoperability, is a later and minor concern.
 - The RFC wins wherever the code, a spec or a skill differs from it.
-- **Status:** `gram-ontology check` implements every RFC-001 §5.6 check (`crates/gram-ontology/`). Export is not built. RFC-001 is a draft.
+- **Status:** `gram-ontology check` implements every RFC-001 §5.6 check (`crates/gram-ontology/`). A JSON export, a nod to interoperability, is not built. RFC-001 is a draft.
+- **Before a public release:** the README currently addresses implementors. Shift it to end-users, and add reference docs, guides and agent skills for people who use the tool rather than build it.
 - Files are read through [`gram-frame`](https://github.com/gram-data/gram-frame) (ADR-001, `design/spikes/SPIKE-001-gram-frame-lowering/SPIKE.md`): universal rules (syntax, duplicates, unresolved references) come from the frame, and the ontology checks are an `OntologyProfile` over it (`crates/gram-ontology/src/profile.rs`).
 
 ## Reference repos (local, read-mostly)

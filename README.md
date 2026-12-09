@@ -1,6 +1,6 @@
 # gram-ontology
 
-A planned extension to the [`gram` CLI](https://github.com/gram-data/tree-sitter-gram) for working with `*.ontology.gram` files: strict syntactic and semantic checks over valid gram, and export of the ontology as JSON.
+A planned extension to the [`gram` CLI](https://github.com/gram-data/tree-sitter-gram) for working with `*.ontology.gram` files: strict syntactic and semantic checks over valid gram.
 
 `gram-ontology check <file>...` reads each file through [gram-frame](https://github.com/gram-data/gram-frame), the semantic layer of gram, and reports its universal findings plus the checks RFC-001 §5.6 requires of a conforming `*.ontology.gram` file. It is not a superset of `gram lint`: it names and decides some universal findings through gram-frame, and it runs on its own, needing neither `gram` nor a prior lint run. Diagnostics use the same JSON schema as `gram lint --json` (`--json`), or one line each: `path:line:column: Severity [check-name] message`. The command exits 1 if any diagnostic is an error, and 0 if there are only warnings.
 
