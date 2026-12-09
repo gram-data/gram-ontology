@@ -58,7 +58,12 @@ fn files() -> Vec<String> {
         .unwrap()
         .map(|e| e.unwrap().path())
         .filter(|p| p.extension().is_some_and(|e| e == "gram"))
-        .map(|p| format!("C/tests/fixtures/{}", p.file_name().unwrap().to_string_lossy()))
+        .map(|p| {
+            format!(
+                "C/tests/fixtures/{}",
+                p.file_name().unwrap().to_string_lossy()
+            )
+        })
         .collect();
     v.sort();
     for name in ["movies", "person"] {
@@ -108,7 +113,10 @@ fn output_matches_the_record_taken_before_the_move() {
         assert!(
             actual.iter().any(|a| same(a, g)),
             "missing from output: {g:?}\nactual for that file: {:?}",
-            actual.iter().filter(|a| a.file == g.file).collect::<Vec<_>>()
+            actual
+                .iter()
+                .filter(|a| a.file == g.file)
+                .collect::<Vec<_>>()
         );
     }
     for a in &actual {
@@ -117,5 +125,9 @@ fn output_matches_the_record_taken_before_the_move() {
             "not in the record: {a:?}"
         );
     }
-    assert_eq!(actual.len(), expected.len(), "different number of diagnostics");
+    assert_eq!(
+        actual.len(),
+        expected.len(),
+        "different number of diagnostics"
+    );
 }

@@ -5,8 +5,10 @@
 //! reports plus the profile checks of RFC-001 §5.6.
 
 mod checks;
-mod lint;
+mod frame;
 mod model;
+mod present;
+mod profile;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -120,9 +122,10 @@ fn check_source(path: &Path, source: &str) -> Vec<Diagnostic> {
     parser
         .set_language(&tree_sitter_gram::LANGUAGE.into())
         .expect("load gram grammar");
-    let lint = lint::lint(source);
+    let lowering = frame::lower_file(source);
+    let lookup = profile::IdentityLookup::from_frame(&lowering.frame);
     let Some(tree) = parser.parse(source, None) else {
-        return lint;
+        return present::present(source, &lowering, &lookup, Vec::new());
     };
 
     let mut profile = Vec::new();
@@ -130,7 +133,7 @@ fn check_source(path: &Path, source: &str) -> Vec<Diagnostic> {
     check_doc_comments(tree.root_node(), source, &mut profile);
     let model = model::build(&tree, source);
     profile.extend(checks::run(&model));
-    lint::merge(lint, profile)
+    present::present(source, &lowering, &lookup, profile)
 }
 
 /// A file opts in with both the `*.ontology.gram` name and `kind: ontology` in the top-level
