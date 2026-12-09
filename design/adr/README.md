@@ -53,4 +53,4 @@ Use `/adr-review` before moving a draft from `proposed` to `accepted`. Create AD
 
 | ADR | Title | Status | RFCs |
 |---|---|---|---|
-| [ADR-001](ADR-001-gram-frame-semantic-layer.md) | gram-frame as the Semantic Layer, with the Ontology Checks as a Profile | proposed | RFC-001 |
+| [ADR-001](ADR-001-gram-frame-semantic-layer.md) | gram-frame as the Semantic Layer, with the Ontology Checks as a Profile | accepted | RFC-001 |

@@ -1,7 +1,7 @@
 ---
 id: ADR-001
 title: gram-frame as the Semantic Layer, with the Ontology Checks as a Profile
-status: proposed
+status: accepted
 rfcs: [RFC-001]
 created: 2026-12-09
 ---
