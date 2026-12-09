@@ -2,6 +2,7 @@
 //! is held in one table, so a check never picks its own (spec A1, research R7).
 
 mod docs;
+pub mod file;
 mod identity;
 mod labels;
 mod records;
@@ -10,6 +11,7 @@ mod structure;
 use gram_diagnostics::{Diagnostic, Range, Severity};
 
 use crate::model::Model;
+use crate::profile::IdentityLookup;
 
 /// Check name and severity. Severities the RFC states are as stated; the rest were decided in
 /// the 2026-11-02 clarification session of `specs/001-ontology-check-rfc-001/spec.md`.
@@ -61,9 +63,9 @@ pub fn line_of(range: &Range) -> u32 {
     range.start.line + 1
 }
 
-pub fn run(model: &Model) -> Vec<Diagnostic> {
+pub fn run(model: &Model, lookup: &IdentityLookup) -> Vec<Diagnostic> {
     let mut out = Vec::new();
-    identity::check(model, &mut out);
+    identity::check(model, lookup, &mut out);
     labels::check(model, &mut out);
     records::check(model, &mut out);
     docs::check(model, &mut out);

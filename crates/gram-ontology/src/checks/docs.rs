@@ -17,7 +17,7 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
             "doc-comment-no-target",
             "this doc comment is not followed by a pattern to describe".into(),
             range.clone(),
-            None,
+            Some("put the comment immediately before the element it documents".into()),
         ));
     }
 
@@ -37,7 +37,7 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
                     "documented-property-missing",
                     format!("`{target}` declares no property `{name}`"),
                     range.clone(),
-                    None,
+                    Some("fix the property name, or declare it in the definition's record with `name:: TYPE`".into()),
                 ));
             }
         }

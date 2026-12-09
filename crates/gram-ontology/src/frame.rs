@@ -41,6 +41,26 @@ impl<'a> LineIndex<'a> {
         }
     }
 
+    /// The byte offset of a position (the inverse of [`position`](Self::position)); a position
+    /// past the end of its line or file is clamped.
+    pub fn offset(&self, position: &Position) -> usize {
+        let line = (position.line as usize).min(self.starts.len() - 1);
+        let start = self.starts[line];
+        let end = self
+            .starts
+            .get(line + 1)
+            .copied()
+            .unwrap_or(self.source.len());
+        let mut units = 0u32;
+        for (i, c) in self.source[start..end].char_indices() {
+            if units >= position.character {
+                return start + i;
+            }
+            units += c.len_utf16() as u32;
+        }
+        end
+    }
+
     pub fn range(&self, span: &ByteRange<usize>) -> Range {
         Range {
             start: self.position(span.start),
@@ -92,6 +112,15 @@ mod tests {
     fn crlf_lines_start_after_the_line_feed() {
         let s = "(a)\r\n(b)";
         assert_eq!(pos(s, s.find("(b").unwrap()), (1, 0));
+    }
+
+    #[test]
+    fn offset_inverts_position() {
+        let s = "(é😀a)\n(b)";
+        let index = LineIndex::new(s);
+        for (i, _) in s.char_indices() {
+            assert_eq!(index.offset(&index.position(i)), i, "at {i}");
+        }
     }
 
     #[test]
