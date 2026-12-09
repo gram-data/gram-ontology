@@ -1,5 +1,7 @@
 # Contract: `gram-ontology check`
 
+> Updated by `specs/003-gram-frame-semantic-layer`: universal findings come from gram-frame, not `gram lint`.
+
 ```text
 gram-ontology check [--json] <FILE>...
 ```
@@ -7,7 +9,7 @@ gram-ontology check [--json] <FILE>...
 ## Behavior
 - Each file is checked independently; results are reported per file in command-line order.
 - The command reads files and writes only to stdout. It never modifies files.
-- Output includes every finding `gram lint` makes on the file (FR-028) and every profile check below.
+- Output includes every universal finding gram-frame makes on the file (spec 003) and every profile check below. The command no longer reports everything `gram lint` reports.
 
 ## Exit status
 - `0`: no error-severity diagnostics (warnings allowed).
@@ -25,7 +27,7 @@ Same content and order as the text output, in the existing schema: `{ schema_ver
 
 | Check name | Severity | Source |
 |------------|----------|--------|
-| `syntax-error`, `missing-node`, `duplicate-element`, `duplicate-key` | as `gram lint` | inherited |
+| `syntax-error`, `missing-token`, `duplicate-key`, `invalid-value`, `containment-cycle`, `nesting-too-deep` | as gram-frame (errors) | inherited from the frame |
 | `io-error` | error | existing |
 | `gramdoc-parse-error` | error | existing |
 | `opt-in-mismatch` | warning | RFC §5.1 |
@@ -47,4 +49,4 @@ Same content and order as the text output, in the existing schema: `{ schema_ver
 | `relationship-double-colon` | error | clarified |
 | `reserved-property-name` | error | clarified |
 
-Check names are stable; the earlier `parse-error` is retired in favor of lint's `syntax-error` and `missing-node` (no other consumers).
+Check names are stable. Spec 003 retires `missing-node` and `duplicate-element` (lint's names): the frame's `missing-token` replaces the first, and `duplicate-identifier` covers the second. The frame's `duplicate-definition`, `endpoint-conflict`, `unresolved-member` and `unresolved-reference` are never printed under their own names (translated as in ADR-001 section 2.3).

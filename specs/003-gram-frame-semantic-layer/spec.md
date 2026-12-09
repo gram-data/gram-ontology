@@ -103,7 +103,8 @@ A user who knew the command as "everything `gram lint` reports, plus more" learn
 - A file with only a header record, an empty file, and a file that cannot be read: reported as before (`io-error` for the last).
 - A definition the frame drops as a duplicate: its second copy is not checked further, and the frame's diagnostic is the only report for it (ADR-001 section 4). Whether any fixture relied on checks inside a dropped copy is confirmed during implementation.
 - Two syntax errors with the same range and message: reported once (feature 002 FR-006); two at different positions: both reported.
-- `(actor::Actor:Person)` and two nodes sharing an identifier: behavior of the frame on these is unverified (ADR-001 section 4); implementation records what the frame does and keeps the existing checks' results.
+- `(actor::Actor:Person)`: observed (ADR-001 section 4): the frame keeps identifier `actor` and labels `Actor`, `Person`, records the `::` in provenance, does not expand the shorthand and reports nothing. Two nodes sharing an identifier: the frame reports `duplicate-definition`, and the command reports one `duplicate-identifier`.
+- A definition the frame drops (a repeated record key, for example) has no row, so a reference to it would look undefined; the identity lookup also takes the names of definitions found in the syntax tree, so it resolves (observed on `duplicate-key.bad`).
 - Ten thousand lines: the command still finishes in under two seconds (feature 001's performance test).
 
 ## Requirements *(mandatory)*

@@ -17,3 +17,8 @@
 **R8 Retiring the superset test.** `tests/superset.rs` compares every `gram lint` finding with the command's output. Decision: delete it with the dependency; its replacement `tests/frame.rs` asserts, for each fixture and example, that every frame diagnostic appears in the command's output under its translated name, at the same range.
 
 **R9 RFC observations.** RFC-001 §5.6 says `gram lint` also reports a repeated key; after this feature the command, not lint, is the reference. Not changed here; reported separately.
+
+**R10 (observed during implementation) Dropped definitions and the lookup.** A definition whose record repeats a key is dropped by the frame (row count 1 for `duplicate-key.bad`), so a lookup built from rows alone reports `Person` as undefined where the file defines it. Decision: the identity lookup is built from frame rows plus the identifiers of every definition and `Graph`/`Doc` pattern the syntax-tree model finds. This confirms ADR-001's consequence about dropped elements.
+
+**R11 (observed) Where ranges differ.** `duplicate-identifier` keeps the range the syntax-tree check gives (the whole definition), and the frame's `duplicate-definition` and `endpoint-conflict` are printed as `duplicate-identifier` only when no such finding already covers their start. The same holds for `undefined-reference` and `unresolved-member`. The golden test allows differing end positions only for the rules inherited from lint.
+

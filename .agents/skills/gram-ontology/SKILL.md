@@ -6,7 +6,7 @@ compatibility: Requires the gram-ontology command (`cargo run -p gram-ontology -
 
 # gram-ontology
 
-An ontology file is plain gram with conventions on top: the file is named `*.ontology.gram` and its top-level record says `kind: "ontology"`. `gram-ontology check` reports everything `gram lint` reports, plus the profile checks below. The design is `design/rfc/RFC-001-ontology-profile.md`; where this skill and the RFC differ, the RFC wins.
+An ontology file is plain gram with conventions on top: the file is named `*.ontology.gram` and its top-level record says `kind: "ontology"`. `gram-ontology check` reports gram-frame's universal findings, plus the profile checks below. The design is `design/rfc/RFC-001-ontology-profile.md`; where this skill and the RFC differ, the RFC wins.
 
 ## Check a file
 
@@ -30,9 +30,11 @@ Each diagnostic is one line, `path:line:column: Severity [check-name] message`, 
 
 | Check | Severity | Usual fix |
 |---|---|---|
-| `syntax-error`, `missing-node` | error | Inherited from `gram lint`: look for a missing or extra bracket, parenthesis, brace or comma at the position. |
-| `duplicate-element` | error | Inherited from `gram lint`: write only the identifier to refer to an element already defined. |
-| `duplicate-key` | error | Inherited from `gram lint`: remove or rename the repeated record key. |
+| `syntax-error`, `missing-token` | error | From gram-frame: look for a missing or extra bracket, parenthesis, brace or comma at the position, or insert the token the message names. |
+| `duplicate-key` | error | From gram-frame: remove or rename the repeated record key. |
+| `invalid-value` | error | From gram-frame: rewrite the property value as a number, string, boolean, range, array, map or tagged string. |
+| `containment-cycle` | error | From gram-frame: remove a member so that no element contains itself. |
+| `nesting-too-deep` | error | From gram-frame: a pattern is nested more than 256 levels; flatten it and refer to inner elements by identifier. |
 | `io-error` | error | The file could not be read; check the path. |
 | `gramdoc-parse-error` | error | A doc comment's tags do not parse; fix the tag at the reported position inside the comment. |
 | `opt-in-mismatch` | warning | Make the file name (`*.ontology.gram`) and `kind: "ontology"` agree. |
@@ -57,4 +59,4 @@ Each diagnostic is one line, `path:line:column: Severity [check-name] message`, 
 ## Related
 
 - Fixtures for every check, one `.good` and one `.bad`, are in `crates/gram-ontology/tests/fixtures/` and show each rule in its smallest form.
-- `gram lint` and `gram-ontology check` overlap; `gram-ontology check` already includes lint's findings.
+- `gram-ontology check` reads files through gram-frame (`gram-frame check` shows the same universal findings under the frame's own names). It is not a superset of `gram lint`; run `gram lint` separately if you want lint's own findings.

@@ -1,5 +1,7 @@
 # Feature Specification: `gram-ontology check` covers every RFC-001 §5.6 check
 
+> **Superseded in part by `specs/003-gram-frame-semantic-layer/spec.md`**: FR-028, FR-029, SC-007 and the superset claim of Assumption A4 no longer hold. The command reads files through gram-frame and is not a superset of `gram lint`.
+
 **Feature Branch**: `001-ontology-check-rfc-001`
 
 **Created**: 2026-11-02
