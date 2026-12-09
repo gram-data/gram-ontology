@@ -1,0 +1,11 @@
+[package]
+name = "frame-spike"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+gram-frame = "=0.1.9"
+serde_json = "1"
