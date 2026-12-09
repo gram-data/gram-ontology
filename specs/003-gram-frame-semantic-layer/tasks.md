@@ -51,7 +51,7 @@
 
 ## Phase 8: Polish
 
-- [ ] T021 (NOT DONE; deferred, see the final report) Move check families onto rows and provenance where the data is already there (research R4): first `reserved-property-name`, `property-value-in-definition` and the label-separator checks using `label_seps` and `label_sep_spans`; after each family run the golden test and revert that family if any line differs. Families that need annotation values, graph membership or gram doc comments stay on the CST model; list them in the final report.
+- [x] T021 (done: record checks and the `::` separator checks moved; the rest stay on the CST model, see research R12) Move check families onto rows and provenance where the data is already there (research R4): first `reserved-property-name`, `property-value-in-definition` and the label-separator checks using `label_seps` and `label_sep_spans`; after each family run the golden test and revert that family if any line differs. Families that need annotation values, graph membership or gram doc comments stay on the CST model; list them in the final report.
 - [x] T022 Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, and `cargo tree -p gram-ontology | grep -E "tree-sitter|gram-data"` (one `tree-sitter`, one `tree-sitter-gram`, no `gram-data`); run each scenario in `quickstart.md`.
 
 ## Dependencies
