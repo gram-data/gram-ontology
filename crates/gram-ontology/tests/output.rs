@@ -130,13 +130,13 @@ fn no_profile_finding_comes_from_a_broken_region() {
     assert!(
         diags
             .iter()
-            .any(|d| d.rule == "missing-node" || d.rule == "syntax-error"),
+            .any(|d| d.rule == "missing-token" || d.rule == "syntax-error"),
         "{diags:?}"
     );
     assert!(
         diags
             .iter()
-            .all(|d| d.rule == "missing-node" || d.rule == "syntax-error"),
+            .all(|d| d.rule == "missing-token" || d.rule == "syntax-error"),
         "{diags:?}"
     );
 }

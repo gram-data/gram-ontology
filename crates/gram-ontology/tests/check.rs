@@ -76,7 +76,7 @@ fn syntax_error_fails() {
         .failure()
         .code(1)
         .stdout(
-            predicate::str::contains("missing-node").or(predicate::str::contains("syntax-error")),
+            predicate::str::contains("missing-token").or(predicate::str::contains("syntax-error")),
         );
 }
 

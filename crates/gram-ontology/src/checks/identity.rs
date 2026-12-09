@@ -1,11 +1,12 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 use gram_diagnostics::Diagnostic;
 
 use super::{diagnostic, line_of};
 use crate::model::{Kind, Model};
+use crate::profile::IdentityLookup;
 
-pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
+pub fn check(model: &Model, lookup: &IdentityLookup, out: &mut Vec<Diagnostic>) {
     let mut first: BTreeMap<&str, usize> = BTreeMap::new();
     for (i, def) in model.defs.iter().enumerate().filter(|(_, d)| d.top_level) {
         match first.get(def.identifier.as_str()) {
@@ -38,14 +39,8 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
             ));
         }
     }
-    let identifiers: BTreeSet<&str> = model
-        .defs
-        .iter()
-        .map(|d| d.identifier.as_str())
-        .chain(model.pattern_identifiers.iter().map(String::as_str))
-        .collect();
     for (name, range) in &model.references {
-        if !identifiers.contains(name.as_str()) {
+        if !lookup.resolves(name) {
             out.push(diagnostic(
                 "undefined-reference",
                 format!("`{name}` is not the identifier of any definition"),

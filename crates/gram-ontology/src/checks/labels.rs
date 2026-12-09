@@ -22,7 +22,7 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
                     def.identifying.as_deref().unwrap_or_default()
                 ),
                 def.identifier_range.clone(),
-                None,
+                Some("remove the `?` from the node's first label; an identifying label cannot be optional".into()),
             ));
         }
         for range in &def.misplaced_separators {
@@ -30,7 +30,7 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
                 "misplaced-label-separator",
                 "`::` is only read directly after a node's identifier; use `:` here".into(),
                 range.clone(),
-                None,
+                Some("use a single `:` here, or move the `::` so that it directly follows the node's identifier".into()),
             ));
         }
         for range in &def.relationship_separators {
@@ -39,7 +39,7 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
                 "a relationship has one type and no implied labels, so `::` is not used; write `:`"
                     .into(),
                 range.clone(),
-                None,
+                Some("write a single `:` before the relationship's type".into()),
             ));
         }
         for label in &def.implied {
@@ -48,7 +48,7 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
                     "undefined-implied-label",
                     format!("no node definition has the identifying label `{}`", label.name),
                     label.range.clone(),
-                    None,
+                    Some("define a node whose identifying label is that name, or fix the spelling".into()),
                 )),
                 1 => {}
                 n => out.push(diagnostic(
@@ -58,7 +58,7 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
                         label.name
                     ),
                     label.range.clone(),
-                    None,
+                    Some("give those definitions distinct identifying labels".into()),
                 )),
             }
         }
@@ -169,7 +169,7 @@ fn cycles(model: &Model, out: &mut Vec<Diagnostic>) {
             "implied-label-cycle",
             format!("implied labels form a cycle: {}", labels.join(", ")),
             range,
-            None,
+            Some("remove one of the implied labels so that no node implies itself".into()),
         ));
     }
 }
