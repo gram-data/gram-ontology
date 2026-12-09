@@ -6,10 +6,14 @@ pub mod file;
 mod identity;
 mod labels;
 mod records;
+mod separators;
 mod structure;
 
 use gram_diagnostics::{Diagnostic, Range, Severity};
 
+use gram_frame::{Provenance, Row};
+
+use crate::frame::LineIndex;
 use crate::model::Model;
 use crate::profile::IdentityLookup;
 
@@ -63,11 +67,18 @@ pub fn line_of(range: &Range) -> u32 {
     range.start.line + 1
 }
 
-pub fn run(model: &Model, lookup: &IdentityLookup) -> Vec<Diagnostic> {
+pub fn run(
+    model: &Model,
+    lookup: &IdentityLookup,
+    rows: &[Row],
+    provenance: &Provenance,
+    index: &LineIndex,
+) -> Vec<Diagnostic> {
     let mut out = Vec::new();
     identity::check(model, lookup, &mut out);
     labels::check(model, &mut out);
-    records::check(model, &mut out);
+    records::check(rows, provenance.props(), index, &mut out);
+    separators::check(rows, provenance, index, &mut out);
     docs::check(model, &mut out);
     structure::check(model, &mut out);
     out

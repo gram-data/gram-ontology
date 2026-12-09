@@ -105,9 +105,15 @@ impl Profile for OntologyProfile {
         let mut found = Vec::new();
         checks::file::check_opt_in(&self.path, source, tree, &mut found);
         checks::file::check_doc_comments(tree.root_node(), source, &mut found);
-        found.extend(checks::run(model, &self.lookup));
-
         let index = LineIndex::new(source);
+        found.extend(checks::run(
+            model,
+            &self.lookup,
+            ctx.frame().rows(),
+            ctx.provenance(),
+            &index,
+        ));
+
         found
             .into_iter()
             .map(|d| {

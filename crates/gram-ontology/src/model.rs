@@ -57,14 +57,11 @@ pub struct Label {
     pub optional: bool,
     pub sep: Sep,
     pub range: Range,
-    pub sep_range: Range,
 }
 
 #[derive(Debug, Clone)]
 pub struct Entry {
     pub key: String,
-    pub sep: Sep,
-    pub range: Range,
 }
 
 #[derive(Debug, Clone)]
@@ -98,10 +95,6 @@ pub struct Def {
     pub identifying: Option<String>,
     pub identifying_optional: bool,
     pub implied: Vec<Label>,
-    /// `::` separators that do not directly follow a node's identifier.
-    pub misplaced_separators: Vec<Range>,
-    /// `::` separators before a relationship's type.
-    pub relationship_separators: Vec<Range>,
     pub record: Vec<Entry>,
     pub annotations: Vec<Annotation>,
     /// A relationship's ends, by identity (`None` when an end has none).
@@ -326,17 +319,14 @@ impl Builder<'_, '_> {
         };
         let mut out = Vec::new();
         let mut sep = Sep::Single;
-        let mut sep_range = range_of(labels);
         let mut cursor = labels.walk();
         for child in labels.children(&mut cursor) {
             match child.kind() {
                 ":" => {
                     sep = Sep::Single;
-                    sep_range = range_of(child);
                 }
                 "::" => {
                     sep = Sep::Double;
-                    sep_range = range_of(child);
                 }
                 "symbol" | "quoted_name" => {
                     let raw = name_of(child, self.source);
@@ -346,7 +336,6 @@ impl Builder<'_, '_> {
                         optional,
                         sep,
                         range: range_of(child),
-                        sep_range: sep_range.clone(),
                     });
                 }
                 _ => {}
@@ -368,17 +357,8 @@ impl Builder<'_, '_> {
             let Some(key) = prop.child_by_field_name("key") else {
                 continue;
             };
-            let mut sep = Sep::Single;
-            let mut c = prop.walk();
-            for t in prop.children(&mut c) {
-                if t.kind() == "::" {
-                    sep = Sep::Double;
-                }
-            }
             out.push(Entry {
                 key: name_of(key, self.source),
-                sep,
-                range: range_of(prop),
             });
         }
         out
@@ -410,12 +390,6 @@ impl Builder<'_, '_> {
                 (_, Some(first)) => (first.name.clone(), first.optional, labels[1..].to_vec()),
                 _ => return None,
             };
-        let misplaced = labels
-            .iter()
-            .enumerate()
-            .filter(|(i, l)| l.sep == Sep::Double && !(*i == 0 && ident.is_some()))
-            .map(|(_, l)| l.sep_range.clone())
-            .collect();
         Some(Def {
             kind: Kind::Node,
             identifier,
@@ -423,8 +397,6 @@ impl Builder<'_, '_> {
             identifying: Some(identifying),
             identifying_optional: optional,
             implied,
-            misplaced_separators: misplaced,
-            relationship_separators: Vec::new(),
             record,
             annotations,
             ends: Vec::new(),
@@ -486,12 +458,6 @@ impl Builder<'_, '_> {
             identifying: None,
             identifying_optional: false,
             implied: Vec::new(),
-            misplaced_separators: Vec::new(),
-            relationship_separators: labels
-                .iter()
-                .filter(|l| l.sep == Sep::Double)
-                .map(|l| l.sep_range.clone())
-                .collect(),
             record: self.record(kind),
             annotations,
             element_count: ends.len(),
@@ -632,12 +598,6 @@ impl Builder<'_, '_> {
                     identifying: None,
                     identifying_optional: false,
                     implied: Vec::new(),
-                    misplaced_separators: Vec::new(),
-                    relationship_separators: labels
-                        .iter()
-                        .filter(|l| l.sep == Sep::Double)
-                        .map(|l| l.sep_range.clone())
-                        .collect(),
                     record: self.record(node),
                     annotations,
                     element_count: ends.len(),
@@ -765,7 +725,6 @@ mod tests {
         let d = def(&m, "Actor");
         assert_eq!(d.identifying.as_deref(), Some("Actor"));
         assert_eq!(implied(d), ["Person"]);
-        assert!(d.misplaced_separators.is_empty());
     }
 
     #[test]
@@ -782,13 +741,6 @@ mod tests {
         let d = def(&m, "actor");
         assert_eq!(d.identifying.as_deref(), Some("actor"));
         assert_eq!(implied(d), ["Actor", "Person"]);
-        assert!(d.misplaced_separators.is_empty());
-    }
-
-    #[test]
-    fn double_colon_elsewhere_is_misplaced() {
-        let m = model("(actor:Actor::Person)");
-        assert_eq!(def(&m, "actor").misplaced_separators.len(), 1);
     }
 
     #[test]

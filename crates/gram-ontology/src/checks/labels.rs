@@ -25,23 +25,6 @@ pub fn check(model: &Model, out: &mut Vec<Diagnostic>) {
                 Some("remove the `?` from the node's first label; an identifying label cannot be optional".into()),
             ));
         }
-        for range in &def.misplaced_separators {
-            out.push(diagnostic(
-                "misplaced-label-separator",
-                "`::` is only read directly after a node's identifier; use `:` here".into(),
-                range.clone(),
-                Some("use a single `:` here, or move the `::` so that it directly follows the node's identifier".into()),
-            ));
-        }
-        for range in &def.relationship_separators {
-            out.push(diagnostic(
-                "relationship-double-colon",
-                "a relationship has one type and no implied labels, so `::` is not used; write `:`"
-                    .into(),
-                range.clone(),
-                Some("write a single `:` before the relationship's type".into()),
-            ));
-        }
         for label in &def.implied {
             match by_label.get(label.name.as_str()).copied().unwrap_or(0) {
                 0 => out.push(diagnostic(
