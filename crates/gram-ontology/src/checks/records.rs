@@ -6,7 +6,8 @@ use gram_frame::{LabelSep, PropProvenance, Row};
 use super::diagnostic;
 use crate::frame::LineIndex;
 
-/// A `Graph` or `Doc` pattern holds metadata, not a definition, so its record is not checked.
+/// A `Doc` holds the semantic half of a definition and a `Graph` holds model-level fields; both
+/// are written as values, not as property declarations, so their records are not checked.
 fn is_definition(row: Option<&Row>) -> bool {
     row.is_some_and(|r| !matches!(r.labels.first().map(String::as_str), Some("Graph" | "Doc")))
 }

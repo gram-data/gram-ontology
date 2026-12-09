@@ -12,6 +12,7 @@ pub fn check(rows: &[Row], provenance: &Provenance, index: &LineIndex, out: &mut
         let Some(prov) = provenance.row(handle as u32) else {
             continue;
         };
+        // A `Graph` or `Doc` is not a node or relationship definition.
         if matches!(
             row.labels.first().map(String::as_str),
             Some("Graph" | "Doc")
