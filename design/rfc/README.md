@@ -1,6 +1,6 @@
 # RFCs — Requests for Comment
 
-RFCs capture **WHAT** a problem is and **WHY** it matters, and the design that answers it: the [design process](../README.md)'s primary document. An RFC carries the design itself, such as the shape of a notation or data model, the rules a tool must check, and examples. Programming-language source code, module or file layout, and the plan for building the design stay out of it and are handled by the speckit skills.
+RFCs capture **WHAT** a problem is and **WHY** it matters, and the design that answers it: the [design process](../README.md)'s primary document. An RFC carries the design itself, such as the shape of a notation or data model, the rules a tool must check, and examples. Programming-language source code, module or file layout, and the plan for building the design stay out of it; the technical decisions that carry the design into software are recorded in [ADRs](../adr/README.md).
 
 ## Audience
 
@@ -25,6 +25,7 @@ Created and updated via `/rfc-create`. File: `design/rfc/RFC-NNN-short-title.md`
 | `title` | Short descriptive title |
 | `status` | `draft` \| `review` \| `accepted` \| `superseded` |
 | `created` | ISO date (`YYYY-MM-DD`) |
+| `adrs` | Optional. Child ADR ids, a list; added after `status` by `/adr-create`, never by hand |
 
 **Required sections** (numbered `##`, renumber if one is omitted):
 
@@ -42,6 +43,6 @@ Use `/rfc-review` before moving a draft to `review` or `accepted`.
 
 ## Index
 
-| RFC | Title | Status |
-|---|---|---|
-| [RFC-001](RFC-001-ontology-profile.md) | An Ontology Profile for gram | draft |
+| RFC | Title | Status | ADRs |
+|---|---|---|---|
+| [RFC-001](RFC-001-ontology-profile.md) | An Ontology Profile for gram | draft | — |
