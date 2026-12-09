@@ -1,15 +1,33 @@
-# Spike: lowering `*.ontology.gram` with gram-frame
+---
+id: SPIKE-001
+title: Lowering Ontology Files with gram-frame
+status: done
+rfcs: [RFC-001]
+created: 2026-12-09
+---
 
-Date: 2026-12-09. gram-frame 0.1.9 (`=0.1.9`, as relate-gram pins it). Throwaway harness, not part of the workspace:
+# SPIKE-001: Lowering Ontology Files with gram-frame
+
+## 1. Question
+
+`gram-ontology check` builds its own model of a file from the tree-sitter-gram syntax tree. gram-frame (0.1.9) is the semantic layer above that tree: it resolves identifiers, reports duplicates and unresolved references, and records syntax provenance. How much of the checks RFC-001 section 5.6 requires could be taken from the frame, and what would the profile still have to supply?
+
+## 2. Method
+
+`harness/` is a standalone crate, outside the workspace, pinned to `gram-frame =0.1.9` (the version relate-gram pins). It lowers each file given on the command line and prints the row classes from `graph::classify` and the frame's diagnostics:
 
 ```bash
-cd spikes/frame && cargo build
-./target/debug/frame-spike ../../crates/gram-ontology/tests/fixtures/*.ontology.gram
+cd design/spikes/SPIKE-001-gram-frame-lowering/harness && cargo build
+./target/debug/frame-spike ../../../../crates/gram-ontology/tests/fixtures/*.ontology.gram
 ```
 
-It prints, per file, the row classes from `graph::classify` and gram-frame's universal diagnostics.
+The frame's diagnostics were compared with `gram-ontology check` on the `.bad` fixtures for `duplicate-identifier`, `duplicate-key` and `undefined-reference`, and the `.good` fixtures and the two examples were lowered to see what the frame accepts.
 
-## Findings
+## 3. Time-box
+
+Half a day.
+
+## 4. Findings
 
 1. **Dependency pins force a separate crate for now.** gram-frame 0.1.9 builds on `tree-sitter-gram 0.7.0` and `tree-sitter 0.25`. This crate uses `tree-sitter-gram 0.6.1`, `gram-data 0.6.1` and `tree-sitter 0.26`. Both link the native tree-sitter library, so they cannot share a workspace graph. Adopting the frame means moving the whole crate to tree-sitter-gram 0.7 (and probably tree-sitter 0.25, or waiting for gram-frame to follow). The gramdoc crate (`tree-sitter-gramdoc 0.3`) must be checked against that move.
 
@@ -29,6 +47,6 @@ It prints, per file, the row classes from `graph::classify` and gram-frame's uni
 
 5. **Not tested here.** Behavior of `(actor::Actor:Person)` in the frame (how `::` after an identifier is represented), and whether any ontology construct gets dropped by lowering. Both should be checked before porting.
 
-## Recommendation from the spike
+## 5. Conclusion
 
-Adopt the frame as the base for 003, in this order: (a) bump to tree-sitter-gram 0.7 and confirm the 52 existing tests still pass on the CST model; (b) replace identifier, duplicate and unresolved logic with frame diagnostics, mapped to the profile's names and help; (c) move the ontology rules to a `Profile` (`ontology.*` codes) reading frame rows plus provenance; (d) revisit doc-comment handling when RFC-002 is accepted. Keep our own gramdoc reading until then.
+Adopt the frame as the base layer, in this order: (a) bump to tree-sitter-gram 0.7 and confirm the existing tests still pass on the syntax-tree model; (b) replace identifier, duplicate and unresolved logic with frame diagnostics, mapped to the profile's names and help; (c) move the ontology rules to a `Profile` (`ontology.*` codes) reading frame rows plus provenance; (d) revisit doc-comment handling when gram-frame's RFC-002 is accepted, keeping our own gramdoc reading until then. This is an ADR-sized decision (the frame as semantic layer, and the dependency move it needs), with RFC-001 as parent.

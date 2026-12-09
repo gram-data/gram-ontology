@@ -7,7 +7,7 @@
 - **The shape of a valid `*.ontology.gram` file is the source of truth** (RFC-001). JSON is only a serialization of it.
 - The RFC wins wherever the code, a spec or a skill differs from it.
 - **Status:** `gram-ontology check` implements every RFC-001 §5.6 check (`crates/gram-ontology/`). Export is not built. RFC-001 is a draft.
-- Adopting [`gram-frame`](https://github.com/gram-data/gram-frame) as the semantic layer is under evaluation: see `spikes/frame/README.md`.
+- Adopting [`gram-frame`](https://github.com/gram-data/gram-frame) as the semantic layer is under evaluation: see `design/spikes/SPIKE-001-gram-frame-lowering/SPIKE.md`.
 
 ## Reference repos (local, read-mostly)
 
@@ -21,7 +21,9 @@ Skills live in `.agents/skills/` (the canonical copy for any agent) and are syml
 
 - **Exploration** (`design/exploration/EXP-NNN-*.md`, `/exploration-create`, `/exploration-review`): divergent thinking, owes nothing to any existing document.
 - **RFC** (`design/rfc/RFC-NNN-*.md`, `/rfc-create`, `/rfc-review`): the problem and the design that answers it (notation, rules, checks), not source code.
-- **Feature spec** (`specs/NNN-*/`, the `speckit-*` skills): what the command does and how it is built.
+- **Spike** (`design/spikes/SPIKE-NNN-*/SPIKE.md`, `/spike-create`): a time-boxed investigation of one empirical question; code lives in the same directory, outside the Cargo workspace.
+- **ADR** (`design/adr/ADR-NNN-*.md`, `/adr-create`, `/adr-review`): one technical decision that carries an RFC's design into software, always with at least one parent RFC. No implementation code.
+- **Implementation** follows an accepted ADR, by one of two routes. A small, focused change goes straight to a branch and pull request that names the ADR. A larger one may use speckit (`specs/NNN-*/`, the `speckit-*` skills), which is optional; the spec's "Design authority" line names the ADR and its RFC. A change that an accepted RFC and ADR already cover, such as a new check from RFC-001 §5.6, needs neither a new ADR nor a spec.
 - Don't hand-edit the index tables in `design/*/README.md`; the skills maintain them.
 - Work happens on feature branches and goes through pull requests. An RFC passes `/rfc-review` before its status moves toward `review` or `accepted`.
 - Write design documents for a newcomer: name project artifacts on first use.

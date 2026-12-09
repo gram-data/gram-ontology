@@ -19,7 +19,7 @@ You **MUST** consider the user input before proceeding (if not empty). If empty,
 
 ## Purpose
 
-An RFC is the project's primary design document. It captures **WHAT** a problem is and **WHY** it matters, and then the design that answers it: the candidate approaches, and where a direction is settled, its specification — the shape of a notation or data model, the rules a tool must check, the behavior a user sees. That detail belongs here. What does not belong is source code in a programming language, module, crate or file layout, and the plan for building it; implementation is planned and carried out afterwards with the speckit skills.
+An RFC is the project's primary design document. It captures **WHAT** a problem is and **WHY** it matters, and then the design that answers it: the candidate approaches, and where a direction is settled, its specification — the shape of a notation or data model, the rules a tool must check, the behavior a user sees. That detail belongs here. What does not belong is source code in a programming language, module, crate or file layout, and the plan for building it; the technical decisions that carry the design into software are recorded afterwards in ADRs (`/adr-create`).
 
 ## Voice and audience
 
@@ -77,6 +77,8 @@ Cross-references are navigation, never load-bearing: every sentence must still p
    created: <DATE>
    ---
 
+   (`adrs: [ADR-<NNN>, ...]` is added after `status` by `/adr-create` when an ADR is written against this RFC; never write it by hand.)
+
    # RFC-<NNN>: <Title>
 
    ## 1. Summary
@@ -114,12 +116,12 @@ Cross-references are navigation, never load-bearing: every sentence must still p
    - Status transitions: `draft` → `review` → `accepted`, or `accepted` → `superseded` (if superseded, add a note pointing to the superseding RFC).
    - Refining goals/non-goals/open questions as understanding evolves.
 
-6. **Maintain the index**: `design/rfc/README.md` holds a living index table (`RFC | Title | Status`).
+6. **Maintain the index**: `design/rfc/README.md` holds a living index table (`RFC | Title | Status | ADRs`).
    - If `design/rfc/README.md` doesn't exist yet, create it (format doc + an empty index table) before continuing — don't leave a newly created `design/rfc/` directory without one.
-   - Create: append a new row for this RFC.
-   - Update: refresh this RFC's existing row (title/status may have changed) in place — don't duplicate or reorder other rows.
+   - Create: append a new row for this RFC, with `ADRs` empty (`—`).
+   - Update: refresh this RFC's existing row (title/status may have changed) in place — don't duplicate or reorder other rows. The `ADRs` column is maintained by `/adr-create`; leave it as it is.
 
-7. **Guardrail — keep source code and build planning out**: if the user's input is programming-language source code, a module or file layout, or a task breakdown for building the design, leave it out and tell the user it belongs to the implementation work done with the speckit skills. Design detail (notation, data shapes, rules, checks, examples) stays in.
+7. **Guardrail — keep source code and build planning out**: if the user's input is programming-language source code, a module or file layout, or a task breakdown for building the design, leave it out and tell the user it belongs to an ADR (`/adr-create`) or to the implementation itself. Design detail (notation, data shapes, rules, checks, examples) stays in.
 
 ## Completion Report
 
